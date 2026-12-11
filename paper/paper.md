@@ -136,6 +136,11 @@ title: >-
 
 Abstract
 ========
+Metabolic pathway maps provide an important link between biochemical knowledge and systems-level biological data, enabling the interpretation and integration of transcriptomic, proteomic and metabolomic measurements. Although established pathway resources offer rich, curated knowledge, generating readable visual representations remains cumbersome and difficult to scale, and there is no agreed, measurable definition of what makes a metabolic map readable. Furthermore, restrictive licensing and heterogeneous, tool-specific formats limit the open reuse and interoperability of existing pathway maps. To address these challenges, we present an open framework for the systematic evaluation, benchmarking and automated generation of metabolic pathway visualisations, developed at the ELIXIR BioHackathon Europe 2026.
+
+Through expert discussion, review of published maps and iterative implementation, we established eleven hard rules, four soft rules and four proposed conventions describing the requirements for readable metabolic maps. These rules were translated into quantitative metrics and implemented in a browser-based Pathway Layout Scorer, one of eight open tools we developed for pathway layout generation, enzyme annotation, map evaluation and benchmarking; a further tool explores the integration of existing pathway maps. We benchmarked 39 layout algorithms, including pathway-specific, SBML-aware and general-purpose graph layouts, on 48 metabolic models from six sources. Layouts built around the rules achieved the highest combined scores, showing that domain-specific rules can be met by automatic layout.
+
+The resulting tools support interoperable outputs, mainly SBML Layout and Escher JSON, as well as SVG and SBGN-ML, enabling maps to be generated, evaluated and reused across different platforms. Together, these contributions establish a reproducible and extensible foundation for FAIR metabolic pathway visualisation, providing shared criteria for developing and comparing automated layout methods. Open challenges remain in genome-scale visualisation and in adapting the rules to different uses of a map.
 
 Introduction
 ============
