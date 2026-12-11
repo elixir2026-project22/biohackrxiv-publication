@@ -406,11 +406,13 @@ Table: Layout rules and the criteria used to check them \label{tab:rules}
 
 Overview of the tools
 ---------------------
+Table \ref{tab:tools} summarises the tools developed in the project, with their role, input and main output; each tool is described in more detail in the following sections.
+
 ```{=latex}
 \begin{fullwidth}
 ```
 
-Table: Developed tools \label{tab:tools}
+Table: Tools developed in Project 22, with their role, input and main output \label{tab:tools}
 
 | Tool | Role | Input | Main output |
 |------------------------|----------------------|--------------------|----------------------------------|
@@ -431,8 +433,7 @@ Table: Developed tools \label{tab:tools}
 How the tools fit together
 --------------------------
 
-The tools form a pipeline from data to scored, comparable maps (Figure
-\ref{fig:tools}).
+The tools form a pipeline from data to scored, comparable maps (Figure \ref{fig:tools}). Pathway models and existing maps are the input for the layout generators and for annotation and integration; the resulting maps are scored against the layout rules and compared in the benchmark, with hand-drawn layouts as references where available.
 
 ![**How the tools fit together.** The layout generators draw new maps from a model, `MergingEscher` joins existing hand-drawn maps, and `ecmapper` adds enzyme annotations and draft maps from the BRENDA pathway map. Because most tools write SBML Layout and Escher JSON, the scorer and the benchmark can compare their maps on equal terms. For large maps, `layout-benchmark-big-maps` first groups species and reactions and then lays out each group.](tools_overview.png){#fig:tools}
 
