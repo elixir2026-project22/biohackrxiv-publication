@@ -219,7 +219,7 @@ model's own SBML Layout.
 Table: Pathways used to test layouts \label{tab:pathways}
 
 | Set | Pathways | Models | Size (species, reactions) | Source |
-|-----------------|------------------------------------------|:-----:|------------|---------------------------|
+|---------------------|-----------------------------------------------------------|:-----:|------------|-------------------------|
 | BRENDA pathways | Citric acid cycle, Urea cycle, Pentose phosphate pathway, Entner–Doudoroff pathway, Coenzyme A metabolism, Glutamate and glutamine metabolism, Purine metabolism | 8 | 13–102, 5–103 | [@usesDataFrom:BRENDA2026] |
 | Inborn metabolic disorders (IMD maps) | branched chain amino acids, glutamate and aspartate, lysine hydroxylysine tryptophan metabolism, ornithine proline oxalate metabolism, phenylalanine and tyrosine metabolism, serine metabolism, sulfur amino acids, urea cycle, glycolysis, pentose metabolism, pyruvate metabolism and the Krebs cycle | 11 | 15–54, 5–22 | [@usesDataFrom:Noronha2019] | 
 | Metabolism Regulation gallery | F001-glycolysis, F001-glycolysis-cardiac, F002-eicosanoids, F003-mevalonate, F004-glycogen-liver, F004-glycogen-muscle, F005-srebp, F006-acly, F007-inos, F008-enos, F009-phosphoinositides, F012-camp, F014-carnitine, F015-tag, F018-estrogen, F019-glutaminase, F020-pyrimidine, F021-ureacycle, F022-bcaa, F023-pdh, F025-nnos, F100-aspirin | 22 | 10–58, 2–26 | [@usesDataFrom:Balaur2026] |
@@ -291,6 +291,10 @@ The layout algorithms are also used by `layout-benchmark-big-maps`, which draws
 large maps by grouping species and reactions first (see
 [Results](#sec:results)).
 
+```{=latex}
+\begin{fullwidth}
+```
+
 Table: Layout families and algorithms compared in the benchmark \label{tab:layouts}
 
 | Family | Origin | Algorithms |
@@ -307,6 +311,10 @@ Table: Layout families and algorithms compared in the benchmark \label{tab:layou
 | [Graphviz](https://www.graphviz.org/) | General graph layout | dot, neato, fdp, sfdp, twopi, circo |
 | [igraph](https://igraph.org/) | General graph layout | Fruchterman–Reingold, Kamada–Kawai, DrL, graphopt, LGL, MDS, Sugiyama |
 | [networkx](https://networkx.org/) | General graph layout | spring, Kamada–Kawai, spectral |
+
+```{=latex}
+\end{fullwidth}
+```
 
 The project team also tested existing viewers that display and edit pathway
 maps. Cytoscape offers many layout options and publication-ready figures but
@@ -363,6 +371,11 @@ Maps should use the standard SBGN shapes for entity types
 [@citesAsAuthority:LeNovere2009]. Whether maps should also be interactive was
 left open, as were the conventions for arranging subsystems.
 
+
+```{=latex}
+\begin{fullwidth}
+```
+
 Table: Layout rules and the criteria used to check them \label{tab:rules}
 
 | Rule | Type | Description | How it is checked |
@@ -387,8 +400,15 @@ Table: Layout rules and the criteria used to check them \label{tab:rules}
 | Anaplerotic reactions on the left | Subsystem convention (open) | Anaplerotic reactions connecting the TCA cycle and glycolysis are drawn on the left | Not scored |
 | Exchange reactions at the end | Subsystem convention (open) | Exchange reactions are drawn at the end of the process, for each split part | Not scored |
 
+```{=latex}
+\end{fullwidth}
+```
+
 Overview of the tools
 ---------------------
+```{=latex}
+\begin{fullwidth}
+```
 
 Table: Developed tools \label{tab:tools}
 
@@ -403,6 +423,10 @@ Table: Developed tools \label{tab:tools}
 | [automatic_layout_following_our_rules](https://github.com/elixir2026-project22/automatic_layout_following_our_rules) | Layout generation (rule-checked) and evaluation | Any SBML model; or any SVG graph layout | Rule-compliant graph layout: SVG/PNG, reusable layout JSON, SBML Layout, Escher |
 | [layout-benchmark-big-maps](https://github.com/elixir2026-project22/layout-benchmark-big-maps) | Layout and evaluation (large maps) | Large SBML models | Grouped layouts (288 drawings); scores for eight grouping strategies |
 | [MergingEscher](https://github.com/elixir2026-project22/MergingEscher) | Map integration | Escher JSON maps, optional COBRA JSON model (e.g. Recon3D) | One merged Escher map plus connectivity and layout reports |
+
+```{=latex}
+\end{fullwidth}
+```
 
 How the tools fit together
 --------------------------
