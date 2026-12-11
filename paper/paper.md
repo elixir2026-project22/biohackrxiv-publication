@@ -420,7 +420,7 @@ Table: Tools developed in Project 22, with their role, input and main output \la
 
 | Tool | Role | Input | Main output |
 |------------------------|----------------------|--------------------|----------------------------------|
-| [ecmapper/draft_map](https://github.com/elixir2026-project22/ecmapper/blob/main/DRAFT_MAP.md) | Annotation/(Semi-)automatic layout/Exploration of AI-assisted layout | SBML model | EC numbers per reaction, with provenance, as a step towards BRENDA |
+| [ecmapper/draft_map](https://github.com/elixir2026-project22/ecmapper/blob/main/DRAFT_MAP.md) | Annotation/(Semi-)automatic layout/Exploration of AI-assisted layout | SBML, JSON or MAT model (COBRApy) | EC numbers per reaction, with provenance; reactions located on the BRENDA map; draft maps (SVG, Escher) |
 | [small-pathway-layout](https://github.com/elixir2026-project22/small-pathway-layout) | Layout generation | SBML model | SBML Layout, SVG, Escher map; simple or SBGN style |
 | [sbml2map](https://github.com/elixir2026-project22/sbml2map) | Layout generation | SBML model, optional flux sampling | Grid-based Escher map, SVG, SBML Layout |
 | [Open Meta Maps](https://github.com/elixir2026-project22/Open-Meta-Maps) | Layout generation (genome scale) | SBML or COBRA/BiGG JSON GEM | Complete editable map: SVG, PNG, Escher, SBGN-ML, SBML Layout, CellDesigner |
@@ -546,6 +546,45 @@ Annotation and map integration
 ------------------------------
 
 ### ecmapper/draft\_map
+
+`ecmapper` links the reactions of a constraint-based model, read with COBRApy
+[@usesMethodIn:Ebrahim2013], to enzyme data. It assigns EC numbers to the
+reactions, taken from the model's annotations or found through their
+cross-references in BiGG [@usesDataFrom:King2016], KEGG
+[@usesDataFrom:Kanehisa2025], ModelSEED [@usesDataFrom:Seaver2021], Rhea
+[@usesDataFrom:Bansal2022] and BKMS-react [@usesDataFrom:Lang2011], and
+records the source of each. Where several EC numbers are found, one is
+selected, mainly by comparing the metabolites of the reaction with those of
+the KEGG reactions of each EC number. `ecmapper` then finds the reactions on
+the BRENDA pathway map [@usesDataFrom:BRENDA2026] by EC number, by aligned
+reaction IDs and by shared metabolites; as the map names its metabolites
+without identifiers, the names are normalised before they are compared. In
+iML1515 [@usesDataFrom:Monk2017], 714 of the 2,375 non-boundary reactions are
+found on the map, in 115 of its 193 subsystems.
+
+`ecmapper.draft_map` turns these matches into a draft map of the model in the
+style of the BRENDA map. It keeps the subsystems and enzyme nodes with model
+reactions, drops subsystems that only repeat reactions drawn elsewhere, and
+adds model reactions that connect metabolites drawn on the map. Added
+reactions trade coverage against crossings: they can be drawn only where they
+fit into the BRENDA drawing, or after the subsystem has been laid out again
+with networkx and Graphviz layouts. The subsystems are then condensed and
+arranged by simulated annealing for few crossings of the links between them,
+or packed as tightly as possible without these links.
+Large models can be split into a central map and auxiliary maps with
+references between them. The maps are written as SVG and as Escher maps
+[@citesForInformation:King2015].
+
+A graphical interface lets users assign subsystems and reactions to maps,
+arrange them by hand, choose the layout of single subsystems, including that
+of `small-pathway-layout`, and merge subsystems with `MergingEscher`. To
+explore AI-assisted layout, a whole map can also be laid out by a large
+language model, in a chat or by a coding agent working through a layout
+toolkit. So far, good results have only be achieved with commercial models, and
+in future work it is planned to develop toolkits that can be applied with open
+weight models to also get good results.
+
+In its present state, ecmapper does not support multiple compartments, so transport reactions are not drawn, and periplasmic reactions are drawn like cytosolic ones.
 
 ### MergingEscher
 
@@ -725,8 +764,7 @@ minutes on six models.
 Input and output formats
 ------------------------
 
-The layout generators read SBML models; `Open Meta Maps` also reads COBRA and BiGG
-JSON models, `ecmapper` works on COBRApy models, and `MergingEscher` combines Escher
+The layout generators read SBML models; `Open Meta Maps` and `ecmapper` also read COBRA and BiGG JSON models, and `MergingEscher` combines Escher
 maps. Every generator writes SBML with the Layout package and Escher JSON,
 together with SVG images, and the `Pathway Layout Scorer` reads both of these
 formats as well as SBGN-ML and CellDesigner SBML. Maps from all tools can
