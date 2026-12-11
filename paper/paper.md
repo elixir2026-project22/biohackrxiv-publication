@@ -349,10 +349,9 @@ the Plant Stress Signalling model [@usesDataFrom:BRENDA2026; @usesDataFrom:Orth2
 Results {#sec:results}
 =======
 
-The project produced a catalogue of layout rules and eight open tools: four
-generate layouts, one adds enzyme annotations, two evaluate layouts and one and
-one both lays out and evaluates large maps. An additional tool, `MergingEscher`,
-integrates existing maps.
+The project produced a catalogue of layout rules and nine open tools: four
+generate layouts, one adds enzyme annotations, one integrates existing maps, two evaluate layouts and one and
+one both lays out and evaluates large maps.
 
 Layout rules
 ------------
@@ -773,7 +772,7 @@ for any layout tool, which gives future tools a common, open target.
 Limitations and future work 
 ---------------------------
 
-All eight open tools run and produce output, but they are early versions. The
+All nine open tools run and produce output, but they are early versions. The
 combined score uses the scorer's default thresholds and weights, which are first
 proposals, and the conventions for arranging subsystems remain open. Some rules
 apply to tools rather than to single maps, such as reproducibility, versioning
@@ -810,7 +809,7 @@ The models and reference maps come from the public sources listed in Table
 \ref{tab:pathways}, their full list, with sources and licences, is given in the
 benchmark's configuration file
 [benchmark.yaml](https://github.com/elixir2026-project22/layout-benchmark/blob/main/benchmark.yaml).
-The shared pathway data repository is not yet publicly available.
+The shared pathway data repository is not publicly available.
 
 Acknowledgements
 ----------------
