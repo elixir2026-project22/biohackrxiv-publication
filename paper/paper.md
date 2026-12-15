@@ -446,25 +446,11 @@ Layout generators
 
 ### small-pathway-layout
 
-`small-pathway-layout` draws readable, textbook-style maps of single pathways,
-with up to 150 reactions. It is designed for pathway models from different
-sources but takes the specifics of the BRENDA pathway maps into account: it uses
-notes on main metabolites, where the source provides them, draws reversible
-reactions in pathway order even where the file lists them backwards, and
-completes reactions in which a named main metabolite is missing. It lays out a
-main line with branches and draws curated cycles as rings (Table
-\ref{tab:layouts}). The main line can be given by the user, a known pathway such
-as glycolysis, or otherwise the longest chain. Cofactors are drawn as small
-clones next to each reaction, and biomass reactions as short drains next to
-their precursors, which reduced the crossings in the *E. coli* core model from 73
-to 8. The layout follows readability rules: straight
-metabolite–reaction–metabolite lines, few crossings, aligned nodes, compact
-spacing and non-overlapping nodes. Maps can be drawn in a simple style or in
-SBGN notation. Layouts are reproducible and can be reused: a map adjusted by
-hand in an SBML Layout editor can be passed back in, and everything already
-placed stays where it is while new reactions are added. The output, written as
-SBML Layout, SVG and Escher, keeps the original SBML identifiers, so results can
-be reused and benchmarked.
+`small-pathway-layout` generates readable, textbook-style maps of individual metabolic pathways, targeting models of up to 150 reactions. It uses source annotations, particularly BRENDA's distinction between main metabolites and side compounds, to identify the pathway structure. Main metabolites define the pathway, while cofactors and other currency metabolites are drawn as small local copies next to the reactions in which they participate. 
+
+The layout is organised around a main pathway line, specified by the user, recognised from a known pathway such as glycolysis, or selected as the longest chain. Reversible reactions are oriented to follow the pathway order, and curated cycles, including the TCA, urea, methionine and Calvin cycles, are drawn as rings. Remaining reactions and metabolites are arranged as branches around this structure.
+
+The geometric layout follows the project's readability rules: reducing crossings, keeping lines short and straight, aligning reaction sequences, and avoiding node and label overlaps. It also aims to make the main pathway visually distinct from side reactions and cofactors. Layouts are deterministic and reusable: existing positions are retained when a model is updated, so new reactions can be added without disturbing manually curated parts. The tool supports simple and SBGN styles and outputs SBML Layout, SVG and Escher JSON while preserving original SBML identifiers.
 
 ### sbml2map
 
