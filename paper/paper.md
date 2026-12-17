@@ -808,6 +808,7 @@ apply to tools rather than to single maps, such as reproducibility, versioning
 and the reuse of layouts, and these are not yet measured. The tools read and
 write different subsets of the available formats, and not all of them keep the
 original identifiers, so not every map can yet be compared across all tools.
+Tools should also be more interconnected and share part of their code.
 Finally, several steps rely on heuristics, for example to choose main
 metabolites, key pathways or connecting reactions; these work for the tested
 models but have not been validated beyond them.
